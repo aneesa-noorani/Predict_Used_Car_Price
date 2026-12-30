@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_clean_missing_freq",
+  "source_file": "FinalProject_Code.sas",
+  "source_blob_sha": "91801939a3363518b2d9dbf9fffcc4ca3fdb5060",
+  "source_commit": "c4d6f56364606d55191b0e6a38dafee62148873e",
+  "notes": "PROC FORMAT, vehicles2/vehicles3 cleaning steps, missing-vs-nonmissing PROC FREQ, PROC CORR and PROC TABULATE from FinalProject_Code.sas (lines 38-80, 114-117, 156-162); sample rows replace the vehicles.csv import"
+}

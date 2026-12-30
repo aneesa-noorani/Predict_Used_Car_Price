@@ -1,0 +1,134 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Sample rows standing in for the author's vehicles.csv (not in the repo); same column names. */
+4          data vehicles;
+5            infile datalines dsd truncover;
+6            input id :$8. url :$20. region :$12. region_url :$20. price year manufacturer :$20. model :$20. condition :$12. cylinders :$12. fuel :$12. odometer title_status :$12. transmission :$12. vin :$12. drive :$8. size :$12. type :$12. paint_color :$12. image_url :$20. description :$12. county :$12. state :$4. lat long;
+7            datalines;
+98         ;
+99         run;
+
+NOTE: The data set WORK.VEHICLES has 90 observations and 25 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+100
+101        DATA vehicles2;
+102        	set vehicles;
+103            drop url region_url image_url id description vin county size region lat long;
+104        	if condition = '' then condition = "unspecified";
+105        	if drive = '' then drive = "unspecified";
+106        	if fuel = '' then fuel = "unspecified";
+107        	if paint_color = '' then paint_color = "unspecified";
+108        	if title_status = '' then title_status = "unspecified";
+109        	if transmission = '' then transmission = "unspecified";
+110        	if type = '' then type = "unspecified";
+111        	if cylinders = '' then cylinders = "unspecified";
+112        	if manufacturer = '' then manufacturer = "unspecified";
+113        	if model = '' then model = "unspecified";
+114            run;
+
+NOTE: There were 90 observations read from the data set WORK.VEHICLES.
+NOTE: The data set WORK.VEHICLES2 has 90 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+115
+116        /* Delete outlier observstions
+117        	Convert CA to ca */
+118        DATA vehicles3;
+119        	set vehicles2;
+120            IF price <= 750 THEN delete;
+121        	IF price >= 100000 THEN delete;
+122        	IF odometer <= 50 THEN delete;
+123        	IF odometer >= 300000 THEN delete;
+124        	IF year <= 1990 THEN delete;
+125        	IF year >= 2021 THEN delete;
+126        	IF state = 'CA' THEN state = 'ca';
+127        	run;
+
+NOTE: There were 90 observations read from the data set WORK.VEHICLES2.
+NOTE: The data set WORK.VEHICLES3 has 88 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+128
+129        DATA vehicles4;
+130        	set vehicles3;
+131        	drop model;
+132        	log_price = log(price);
+133        	IF condition='new' THEN delete;
+134        	run;
+
+NOTE: There were 88 observations read from the data set WORK.VEHICLES3.
+NOTE: The data set WORK.VEHICLES4 has 88 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+135
+136        PROC CORR data=vehicles4;
+137        	var log_price odometer;
+138        	title 'Correlation: Odometer vs. Log_Price';
+139        	run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+140
+141        PROC GLM data=vehicles4;
+142        	class paint_color;
+143        	model log_price = paint_color;
+144        	title "ANOVA by paint_color";
+145        	MEANS paint_color/ hovtest welch;
+146        	run;
+147
+148        /* 3. ANOVA for title_status */
+149        PROC GLM data=vehicles4;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+150        	class title_status;
+151        	model log_price = title_status;
+152        	title "ANOVA by title_status";
+153        	MEANS title_status/ hovtest welch;
+154        	run;
+155
+156        PROC GLM data=vehicles4;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+157        	class condition type;
+158        	model log_price = condition*type;
+159        	title "ANOVA: type*condition";
+160        	run;
+161
+162        PROC GLM data=vehicles4;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+163        	class condition type;
+164        	model log_price = condition type;
+165        	title "ANOVA: type & condition";
+166        	run;
+167
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

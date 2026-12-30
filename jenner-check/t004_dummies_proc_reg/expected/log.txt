@@ -1,0 +1,560 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Sample rows standing in for the author's vehicles.csv (not in the repo); same column names. */
+4          data vehicles;
+5            infile datalines dsd truncover;
+6            input id :$8. url :$20. region :$12. region_url :$20. price year manufacturer :$20. model :$20. condition :$12. cylinders :$12. fuel :$12. odometer title_status :$12. transmission :$12. vin :$12. drive :$8. size :$12. type :$12. paint_color :$12. image_url :$20. description :$12. county :$12. state :$4. lat long;
+7            datalines;
+98         ;
+99         run;
+
+NOTE: The data set WORK.VEHICLES has 90 observations and 25 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+100
+101        DATA vehicles2;
+102        	set vehicles;
+103            drop url region_url image_url id description vin county size region lat long;
+104        	if condition = '' then condition = "unspecified";
+105        	if drive = '' then drive = "unspecified";
+106        	if fuel = '' then fuel = "unspecified";
+107        	if paint_color = '' then paint_color = "unspecified";
+108        	if title_status = '' then title_status = "unspecified";
+109        	if transmission = '' then transmission = "unspecified";
+110        	if type = '' then type = "unspecified";
+111        	if cylinders = '' then cylinders = "unspecified";
+112        	if manufacturer = '' then manufacturer = "unspecified";
+113        	if model = '' then model = "unspecified";
+114            run;
+
+NOTE: There were 90 observations read from the data set WORK.VEHICLES.
+NOTE: The data set WORK.VEHICLES2 has 90 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+115
+116        /* Delete outlier observstions
+117        	Convert CA to ca */
+118        DATA vehicles3;
+119        	set vehicles2;
+120            IF price <= 750 THEN delete;
+121        	IF price >= 100000 THEN delete;
+122        	IF odometer <= 50 THEN delete;
+123        	IF odometer >= 300000 THEN delete;
+124        	IF year <= 1990 THEN delete;
+125        	IF year >= 2021 THEN delete;
+126        	IF state = 'CA' THEN state = 'ca';
+127        	run;
+
+NOTE: There were 90 observations read from the data set WORK.VEHICLES2.
+NOTE: The data set WORK.VEHICLES3 has 88 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+128
+129        DATA vehicles4;
+130        	set vehicles3;
+131        	drop model;
+132        	log_price = log(price);
+133        	IF condition='new' THEN delete;
+134        	run;
+
+NOTE: There were 88 observations read from the data set WORK.VEHICLES3.
+NOTE: The data set WORK.VEHICLES4 has 88 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+135
+136        DATA vehicles5;
+137        	SET vehicles4;
+138        	/*Condition. dropped category: 'salvage' */
+139        		length condition_excellent 3;
+140        		length condition_fair 3;
+141        		length condition_good 3;
+142        		length condition_likenew 3;
+143        		length condition_unspec 3;
+144        	/* Drive. dropped category: 'rwd' */
+145        		length drive_4wd 3;
+146        		length drive_fwd 3;
+147        		length drive_unspec 3;
+148        	/* Fuel. dropped category: 'hybrid' */
+149        		length fuel_diesel 3;
+150        		length fuel_elec 3;
+151        		length fuel_gas 3;
+152        		length fuel_other 3;
+153        		length fuel_unspec 3;
+154        	/* Paint. dropped category: 'purple'  */
+155        		length paint_yellow 3;
+156        		length paint_white 3;
+157        		length paint_black 3;
+158        		length paint_brown 3;
+159        		length paint_blue 3;
+160        		length paint_silver 3;
+161        		length paint_green 3;
+162        		length paint_grey 3;
+163        		length paint_custom 3;
+164        		length paint_red 3;
+165        		length paint_orange 3;
+166        		length paint_unspec 3;
+167        	/* Title. dropped category: 'salvage' */
+168        		length title_clean 3;
+169        		length title_missi 3;
+170        		length title_lien 3;
+171        		length title_rebui 3;
+172        		length title_parts 3;
+173        		length title_unspec 3;
+174        	/* Transmission. dropped category: 'other'  */
+175        		length transmission_auto 3;
+176        		length transmission_manual 3;
+177        		length transmission_unspec 3;
+178        	/* Type. dropped category: 'offroad' */
+179        		length type_SUV 3;
+180        		length type_wagon 3;
+181        		length type_sedan 3;
+182        		length type_van 3;
+183        		length type_truck 3;
+184        		length type_pickup 3;
+185        		length type_bus  3;
+186        		length type_hatch 3;
+187        		length type_coupe  3;
+188        		length type_convertible 3;
+189        		length type_minivan 3;
+190        		length type_unspec 3;
+191        	/* Manufacturer. dropped category: 'POLARIS'  */
+192        		length menu_porsche 3;
+193        		length manu_bmw 3;
+194        		length manu_buick 3;
+195        		length manu_cadillac 3;
+196        		length manu_chevy 3;
+197        		length manu_chrysler 3;
+198        		length manu_dodge 3;
+199        		length manu_ford 3;
+200        		length manu_gmc 3;
+201        		length manu_honda 3;
+202        		length manu_hyundai 3;
+203        		length manu_infiniti 3;
+204        		length manu_jeep 3;
+205        		length manu_kia 3;
+206        		length manu_lincoln 3;
+207        		length manu_mercedes 3;
+208        		length manu_nissan 3;
+209        		length manu_subaru 3;
+210        		length manu_toyota 3;
+211        		length manu_isuzu 3;
+212        		length manu_audi 3;
+213        		length manu_mitsubishi 3;
+214        		length manu_ram 3;
+215        		length manu_rover 3;
+216        		length manu_volkswagen 3;
+217        		length manu_fiat 3;
+218        		length manu_tesla 3;
+219        		length manu_bentley 3;
+220        		length manu_am 3;
+221        		length manu_maserati 3;
+222        		length manu_plymouth 3;
+223        		length manu_scion 3;
+224        		length manu_suzuki 3;
+225        		length manu_acura 3;
+226        		length manu_jaguar 3;
+227        		length manu_lexus 3;
+228        		length manu_mazda 3;
+229        		length manu_mercury 3;
+230        		length manu_mini 3;
+231        		length manu_pontiac 3;
+232        		length manu_saturn 3;
+233        		length manu_volvo 3;
+234        		length manu_hummer 3;
+235        		length manu_aston 3;
+236        		length manu_harley 3;
+237        		length manu_ferrari 3;
+238        		length manu_alfa 3;
+239        		length manu_oldsmobile 3;
+240        		length manu_smart 3;
+241        		length manu_landrover 3;
+242        		length manu_unspec 3;
+243        	/* Cylinder. dropped category: 12 */
+244        		length cyl_3 3;
+245        		length cyl_4 3;
+246        		length cyl_5 3;
+247        		length cyl_6 3;
+248        		length cyl_8 3;
+249        		length cyl_10 3;
+250        		length cyl_unspec 3;
+251        	run;
+NOTE: Variable condition_excellent is uninitialized.
+NOTE: Variable condition_fair is uninitialized.
+NOTE: Variable condition_good is uninitialized.
+NOTE: Variable condition_likenew is uninitialized.
+NOTE: Variable condition_unspec is uninitialized.
+NOTE: Variable drive_4wd is uninitialized.
+NOTE: Variable drive_fwd is uninitialized.
+NOTE: Variable drive_unspec is uninitialized.
+NOTE: Variable fuel_diesel is uninitialized.
+NOTE: Variable fuel_elec is uninitialized.
+NOTE: Variable fuel_gas is uninitialized.
+NOTE: Variable fuel_other is uninitialized.
+NOTE: Variable fuel_unspec is uninitialized.
+NOTE: Variable paint_yellow is uninitialized.
+NOTE: Variable paint_white is uninitialized.
+NOTE: Variable paint_black is uninitialized.
+NOTE: Variable paint_brown is uninitialized.
+NOTE: Variable paint_blue is uninitialized.
+NOTE: Variable paint_silver is uninitialized.
+NOTE: Variable paint_green is uninitialized.
+NOTE: Variable paint_grey is uninitialized.
+NOTE: Variable paint_custom is uninitialized.
+NOTE: Variable paint_red is uninitialized.
+NOTE: Variable paint_orange is uninitialized.
+NOTE: Variable paint_unspec is uninitialized.
+NOTE: Variable title_clean is uninitialized.
+NOTE: Variable title_missi is uninitialized.
+NOTE: Variable title_lien is uninitialized.
+NOTE: Variable title_rebui is uninitialized.
+NOTE: Variable title_parts is uninitialized.
+NOTE: Variable title_unspec is uninitialized.
+NOTE: Variable transmission_auto is uninitialized.
+NOTE: Variable transmission_manual is uninitialized.
+NOTE: Variable transmission_unspec is uninitialized.
+NOTE: Variable type_SUV is uninitialized.
+NOTE: Variable type_wagon is uninitialized.
+NOTE: Variable type_sedan is uninitialized.
+NOTE: Variable type_van is uninitialized.
+NOTE: Variable type_truck is uninitialized.
+NOTE: Variable type_pickup is uninitialized.
+NOTE: Variable type_bus is uninitialized.
+NOTE: Variable type_hatch is uninitialized.
+NOTE: Variable type_coupe is uninitialized.
+NOTE: Variable type_convertible is uninitialized.
+NOTE: Variable type_minivan is uninitialized.
+NOTE: Variable type_unspec is uninitialized.
+NOTE: Variable menu_porsche is uninitialized.
+NOTE: Variable manu_bmw is uninitialized.
+NOTE: Variable manu_buick is uninitialized.
+NOTE: Variable manu_cadillac is uninitialized.
+NOTE: Variable manu_chevy is uninitialized.
+NOTE: Variable manu_chrysler is uninitialized.
+NOTE: Variable manu_dodge is uninitialized.
+NOTE: Variable manu_ford is uninitialized.
+NOTE: Variable manu_gmc is uninitialized.
+NOTE: Variable manu_honda is uninitialized.
+NOTE: Variable manu_hyundai is uninitialized.
+NOTE: Variable manu_infiniti is uninitialized.
+NOTE: Variable manu_jeep is uninitialized.
+NOTE: Variable manu_kia is uninitialized.
+NOTE: Variable manu_lincoln is uninitialized.
+NOTE: Variable manu_mercedes is uninitialized.
+NOTE: Variable manu_nissan is uninitialized.
+NOTE: Variable manu_subaru is uninitialized.
+NOTE: Variable manu_toyota is uninitialized.
+NOTE: Variable manu_isuzu is uninitialized.
+NOTE: Variable manu_audi is uninitialized.
+NOTE: Variable manu_mitsubishi is uninitialized.
+NOTE: Variable manu_ram is uninitialized.
+NOTE: Variable manu_rover is uninitialized.
+NOTE: Variable manu_volkswagen is uninitialized.
+NOTE: Variable manu_fiat is uninitialized.
+NOTE: Variable manu_tesla is uninitialized.
+NOTE: Variable manu_bentley is uninitialized.
+NOTE: Variable manu_am is uninitialized.
+NOTE: Variable manu_maserati is uninitialized.
+NOTE: Variable manu_plymouth is uninitialized.
+NOTE: Variable manu_scion is uninitialized.
+NOTE: Variable manu_suzuki is uninitialized.
+NOTE: Variable manu_acura is uninitialized.
+NOTE: Variable manu_jaguar is uninitialized.
+NOTE: Variable manu_lexus is uninitialized.
+NOTE: Variable manu_mazda is uninitialized.
+NOTE: Variable manu_mercury is uninitialized.
+NOTE: Variable manu_mini is uninitialized.
+NOTE: Variable manu_pontiac is uninitialized.
+NOTE: Variable manu_saturn is uninitialized.
+NOTE: Variable manu_volvo is uninitialized.
+NOTE: Variable manu_hummer is uninitialized.
+NOTE: Variable manu_aston is uninitialized.
+NOTE: Variable manu_harley is uninitialized.
+NOTE: Variable manu_ferrari is uninitialized.
+NOTE: Variable manu_alfa is uninitialized.
+NOTE: Variable manu_oldsmobile is uninitialized.
+NOTE: Variable manu_smart is uninitialized.
+NOTE: Variable manu_landrover is uninitialized.
+NOTE: Variable manu_unspec is uninitialized.
+NOTE: Variable cyl_3 is uninitialized.
+NOTE: Variable cyl_4 is uninitialized.
+NOTE: Variable cyl_5 is uninitialized.
+NOTE: Variable cyl_6 is uninitialized.
+NOTE: Variable cyl_8 is uninitialized.
+NOTE: Variable cyl_10 is uninitialized.
+NOTE: Variable cyl_unspec is uninitialized.
+
+NOTE: There were 88 observations read from the data set WORK.VEHICLES4.
+NOTE: The data set WORK.VEHICLES5 has 88 observations and 118 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+252
+253        DATA vehicles6;
+254        	SET vehicles5;
+255        	********************************* IF / ELSE STATEMENTS ********************************;
+256        		/* Condition. dropped category: 'salvage' */
+257        	if condition = 'excellent' then condition_excellent=1;
+258        		else condition_excellent=0;
+259        	if condition = 'fair' then condition_fair=1;
+260        		else condition_fair=0;
+261        	if condition = 'good' then condition_good=1;
+262        		else condition_good=0;
+263        	if condition = 'like new ' then condition_likenew=1;
+264        		else condition_likenew=0;
+265        	if condition = 'unspecified' then condition_unspec=1;
+266        		else condition_unspec=0;
+267        		/* Drive. dropped category: 'rwd' */
+268        	if drive = '4wd' then drive_4wd=1;
+269        		else drive_4wd=0;
+270        	if drive = 'fwd' then drive_fwd=1;
+271        		else drive_fwd=0;
+272        	if drive = 'unspecified' then drive_unspec=1;
+273        		else drive_unspec=0;
+274
+275        		/* Fuel. dropped category: 'hybrid'  */
+276        	if fuel = 'diesel' then fuel_diesel=1;
+277        		else fuel_diesel=0;
+278        	if fuel = 'electr' then fuel_elec=1;
+279        		else fuel_elec=0;
+280        	if fuel = 'gas' then fuel_gas=1;
+281        		else fuel_gas=0;
+282        	if fuel = 'other' then fuel_other=1;
+283        		else fuel_other=0;
+284        	if fuel = 'unspecified' then fuel_unspec=1;
+285        		else fuel_unspec=0;
+286
+287        		/* Paint. dropped category: 'purple' */
+288        	if paint_color = 'yellow' then paint_yellow=1;
+289        		else paint_yellow=0;
+290        	if paint_color = 'white' then paint_white=1;
+291        		else paint_white=0;
+292        	if paint_color = 'black' then paint_black=1;
+293        		else paint_black=0;
+294        	if paint_color = 'brown' then paint_brown=1;
+295        		else paint_brown=0;
+296        	if paint_color = 'blue' then paint_blue=1;
+297        		else paint_blue=0;
+298        	if paint_color = 'silver' then paint_silver=1;
+299        		else paint_silver=0;
+300        	if paint_color = 'green' then paint_green=1;
+301        		else paint_green=0;
+302        	if paint_color = 'grey' then paint_grey=1;
+303        		else paint_grey=0;
+304        	if paint_color = 'custom' then paint_custom=1;
+305        		else paint_custom=0;
+306        	if paint_color = 'red' then paint_red=1;
+307        		else paint_red=0;
+308        	if paint_color = 'orange' then paint_orange=1;
+309        		else paint_orange=0;
+310        	if paint_color = 'unspecified' then paint_unspec=1;
+311        		else paint_unspec=0;
+312
+313        		/* Title. dropped category: 'salva' */
+314        	if title_status = 'clean' then title_clean=1;
+315        		else title_clean=0;
+316        	if title_status = 'missi' then title_missi=1;
+317        		else title_missi=0;
+318        	if title_status = 'lien' then title_lien=1;
+319        		else title_lien=0;
+320        	if title_status = 'rebui' then title_rebui=1;
+321        		else title_rebui=0;
+322        	if title_status = 'unspecified' then title_unspec=1;
+323        		else title_unspec=0;
+324
+325        		/* Transmission. dropped category: 'other' */
+326        	if transmission = 'manual' then transmission_manual=1;
+327        		else transmission_manual=0;
+328        	if transmission = 'auto' then transmission_auto=1;
+329        		else transmission_auto=0;
+330        	if transmission = 'unspecified' then transmission_unspec=1;
+331        		else transmission_unspec=0;
+332
+333        		/* Type. dropped category: 'offroad' */
+334        	if type = "SUV" then type_SUV = 1;
+335        		else type_SUV = 0;
+336        	if type = "wagon" then type_wagon = 1;
+337        		else type_wagon = 0;
+338        	if type = "sedan" then type_sedan = 1;
+339        		else type_sedan = 0;
+340        	if type = "van" then type_van = 1;
+341        		else type_sedan = 0;
+342        	if type = "truck" then type_truck = 1;
+343        		else type_truck = 0;
+344        	if type = "pickup" then type_pickup = 1;
+345        		else type_pickup = 0;
+346        	if type = "bus" then type_bus = 1;
+347        		else type_bus = 0;
+348        	if type = "hatchback" then type_hatch = 1;
+349        		else type_hatch = 0;
+350        	if type = "coupe" then type_coupe = 1;
+351        		else type_coupe = 0;
+352        	if type = "convertib" then type_convertible = 1;
+353        		else type_convertible = 0;
+354        	if type = "mini-van" then type_minivan = 1;
+355        		else type_minivan = 0;
+356        	if type = "unspecified" then type_unspec = 1;
+357        		else type_unspec = 0;
+358
+359        		/* Manufacturer. dropped category: 'POLARIS' */
+360        	if manufacturer = "PORSCHE" then manu_porsche = 1;
+361        		else manu_porsche = 0;
+362        	if manufacturer = "bmw" then manu_bmw = 1;
+363        		else manu_bmw = 0;
+364        	if manufacturer = "buick" then manu_buick = 1;
+365        	  else manu_buick = 0;
+366        	if manufacturer = "cadillac" then manu_cadillac = 1;
+367        	  else manu_cadillac = 0;
+368        	if manufacturer = "chevrolet" then manu_chevy = 1;
+369        	  else manu_chevy = 0;
+370        	if manufacturer = "chrysler" then manu_chrysler = 1;
+371        	  else manu_chrysler = 0;
+372        	if manufacturer = "dodge" then manu_dodge = 1;
+373        	  else manu_dodge = 0;
+374        	if manufacturer = "ford" then manu_ford = 1;
+375        	  else manu_ford = 0;
+376        	if manufacturer = "gmc" then manu_gmc = 1;
+377        	  else manu_gmc = 0;
+378        	if manufacturer = "honda" then manu_honda = 1;
+379        	  else manu_honda = 0;
+380        	if manufacturer = "hyundai" then manu_hyundai = 1;
+381        	  else manu_hyundai = 0;
+382        	if manufacturer = "infiniti" then manu_infiniti = 1;
+383        	  else manu_infiniti = 0;
+384        	if manufacturer = "jeep" then manu_jeep = 1;
+385        	  else manu_jeep = 0;
+386        	if manufacturer = "kia" then manu_kia = 1;
+387        	  else manu_jeep = 0;
+388        	if manufacturer = "lincoln" then manu_lincoln = 1;
+389        	  else manu_lincoln = 0;
+390        	if manufacturer = "mercedes-benz" then manu_mercedes = 1;
+391        	  else manu_mercedes = 0;
+392        	if manufacturer = "nissan" then manu_nissan = 1;
+393        	  else manu_nissan = 0;
+394        	if manufacturer = "subaru" then manu_subaru = 1;
+395        	  else manu_subaru = 0;
+396        	if manufacturer = "toyota" then manu_toyota = 1;
+397        	  else manu_toyota = 0;
+398        	if manufacturer = "ISUZU" then manu_isuzu = 1;
+399        	  else manu_isuzu = 0;
+400        	if manufacturer = "audi" then manu_audi = 1;
+401        	  else manu_audi = 0;
+402        	if manufacturer = "mitsubishi" then manu_mitsubishi = 1;
+403        	  else manu_mitsubishi = 0;
+404        	if manufacturer = "ram" then manu_ram = 1;
+405        	  else manu_ram = 0;
+406        	if manufacturer = "rover" then manu_rover = 1;
+407        	  else manu_rover = 0;
+408        	if manufacturer = "volkswagen" then manu_volkswagen = 1;
+409        	  else manu_volkswagen = 0;
+410        	if manufacturer = "fiat" then manu_fiat = 1;
+411        	  else manu_fiat = 0;
+412        	if manufacturer = "tesla" then manu_tesla = 1;
+413        	  else manu_tesla = 0;
+414        	if manufacturer = "BENTLEY" then manu_bentley = 1;
+415        	  else manu_bentley = 0;
+416        	if manufacturer = "MERCEDES" then manu_mercedes = 1;
+417        	  else manu_mercedes = 0;
+418        	if manufacturer = "AM" then manu_am = 1;
+419        	  else manu_am = 0;
+420        	if manufacturer = "MASERATI" then manu_maserati = 1;
+421        	  else manu_maserati = 0;
+422        	if manufacturer = "PLYMOUTh" then manu_plymouth = 1;
+423        	  else manu_plymouth = 0;
+424        	if manufacturer = "SCION" then manu_scion = 1;
+425        	  else manu_scion = 0;
+426        	if manufacturer = "SUZUKI" then manu_suzuki = 1;
+427        	  else manu_suzuki = 0;
+428        	if manufacturer = "acura" then manu_acura = 1;
+429        	  else manu_acura = 0;
+430        	if manufacturer = "jaguar" then manu_jaguar = 1;
+431        	  else manu_jaguar = 0;
+432        	if manufacturer = "lexus" then manu_lexus = 1;
+433        	  else manu_lexus = 0;
+434        	if manufacturer = "mazda" then manu_mazda = 1;
+435        	  else manu_mazda = 0;
+436        	if manufacturer = "mercury" then manu_mercury = 1;
+437        	  else manu_mercury = 0;
+438        	if manufacturer = "mini" then manu_mini = 1;
+439        	  else manu_mini = 0;
+440        	if manufacturer = "pontiac" then manu_pontiac = 1;
+441        	  else manu_pontiac = 0;
+442        	if manufacturer = "saturn" then manu_saturn = 1;
+443        	  else manu_saturn = 0;
+444        	if manufacturer = "volvo" then manu_volvo = 1;
+445        	  else manu_volvo = 0;
+446        	if manufacturer = "HUMMER" then manu_hummer = 1;
+447        	  else manu_hummer = 0;
+448        	if manufacturer = "aston-martin" then manu_aston = 1;
+449        	  else manu_aston = 0;
+450        	if manufacturer = "harley-davids" then manu_harley = 1;
+451        	  else manu_harley = 0;
+452        	if manufacturer = "ferrari" then manu_ferrari = 1;
+453        	  else manu_ferrari = 0;
+454        	if manufacturer = "alfa-romeo" then manu_alfa = 1;
+455        	  else manu_alfa = 0;
+456        	if manufacturer = "OLDSMOBILE" then manu_oldsmobile = 1;
+457        	  else manu_oldsmobile = 0;
+458        	if manufacturer = "SMART" then manu_smart = 1;
+459        	  else manu_smart = 0;
+460        	if manufacturer = "landrover" then manu_landrover = 1;
+461        	  else manu_landrover = 0;
+462        	if manufacturer = "unspecified" then manu_unspec= 1;
+463        	  else manu_unspec = 0;
+464
+465        	 		/* Cylinder. dropped category: 12  */
+466        	if cylinders = "3 cylinders" then cyl_3 = 1;
+467        	  else cyl_3 = 0;
+468        	if cylinders = "4 cylinders" then cyl_4 = 1;
+469        	  else cyl_4 = 0;
+470        	if cylinders = "5 cylinders" then cyl_5 = 1;
+471        	  else cyl_5 = 0;
+472        	if cylinders = "6 cylinders" then cyl_6 = 1;
+473        	  else cyl_6 = 0;
+474        	if cylinders = "8 cylinders" then cyl_8 = 1;
+475        	  else cyl_8 = 0;
+476        	if cylinders = "10 cylinder" then cyl_10 = 1;
+477        	  else cyl_10 = 0;
+478        	if cylinders = "unspecified" then cyl_unspec = 1;
+479        	  else cyl_unspec = 0;
+480        	run;
+
+NOTE: There were 88 observations read from the data set WORK.VEHICLES5.
+NOTE: The data set WORK.VEHICLES6 has 88 observations and 119 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+481
+482        PROC REG data=vehicles6 plots(maxpoints=none);
+483        	model log_price = odometer year
+484        	condition_excellent condition_fair condition_good condition_likenew condition_unspec
+485        	cyl_3 cyl_4 cyl_5 cyl_6 cyl_8 cyl_10 cyl_unspec;
+486        	title "Model 1: Initial PROC REG";
+487        run;
+488
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   cyl_3 = 0
+NOTE:   cyl_5 = 0
+NOTE:   cyl_10 = 0
+NOTE:   cyl_unspec = Intercept - cyl_4 - cyl_6 - cyl_8
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

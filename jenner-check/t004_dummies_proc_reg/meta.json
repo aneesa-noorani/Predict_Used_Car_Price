@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_dummies_proc_reg",
+  "source_file": "FinalProject_Code.sas",
+  "source_blob_sha": "91801939a3363518b2d9dbf9fffcc4ca3fdb5060",
+  "source_commit": "c4d6f56364606d55191b0e6a38dafee62148873e",
+  "notes": "Dummy-variable DATA steps (vehicles5/vehicles6) and Model 1 PROC REG from FinalProject_Code.sas; sample rows replace the vehicles.csv import"
+}
