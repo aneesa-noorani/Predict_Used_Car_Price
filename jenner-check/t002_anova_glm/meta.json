@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_anova_glm",
+  "source_file": "FinalProject_Code.sas",
+  "source_blob_sha": "91801939a3363518b2d9dbf9fffcc4ca3fdb5060",
+  "source_commit": "c4d6f56364606d55191b0e6a38dafee62148873e",
+  "notes": "Cleaning steps, log_price step, PROC CORR and the PROC GLM ANOVAs (paint_color, title_status, condition*type, condition+type) from FinalProject_Code.sas; sample rows replace the vehicles.csv import"
+}

@@ -1,0 +1,450 @@
+                                     Model 2: PROC GLMSELECT Model 1 - No selection                                    1
+                                                                                05:47 Wednesday, December 30, 2026
+
+                                                The GLMSELECT Procedure
+
+
+                                                   Model Information         
+
+                                           Data Set            WORK.VEHICLES4
+                                           Dependent Variable  log_price     
+                                           Selection Method    None          
+
+                                         Number of Observations Read        88
+                                         Number of Observations Used        88
+
+                                                Class Level Information                         
+
+                        Class           Levels  Values                                          
+                        ------------  --------  ------------------------------------------------
+                        condition            6  fair good like new salvage unspecified excellent
+                        cylinders            4  6 cylinders 8 cylinders unspecified 4 cylinders 
+                        drive                4  fwd rwd unspecif 4wd                            
+                        fuel                 4  gas hybrid unspecified diesel                   
+                        manufacturer         5  chevrolet ford honda toyota bmw                 
+                        paint_color          6  blue red silver unspecified white black         
+                        state                4  fl ny tx ca                                     
+                        title_status         4  rebuilt salvage unspecified clean               
+                        transmission         4  manual other unspecified automatic              
+                        type                 5  coupe pickup sedan truck SUV                    
+
+                                                       Dimensions          
+
+                                             Number of Effects           13
+                                             Number of Parameters        49
+
+                                                  Analysis of Variance                           
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                  38        41.39187      1.08926     16.45    <.0001
+                       Error                  49         3.24391      0.06620                    
+                       Corrected Total        87        44.63578                                 
+
+                                               Root MSE           0.25730
+                                               Dependent Mean     8.19037
+                                               R-Square            0.9273
+                                               Adj R-Sq            0.8710
+                                               AIC             -122.44899
+                                               AICC             -52.66176
+                                               SBC             -115.83285
+
+                                                  Parameter Estimates                                 
+
+                  Parameter                       DF      Estimate  Standard Error   t Value  Pr > |t|
+                  ------------------------  --------  ------------  --------------  --------  --------
+                  Intercept                        1   -142.153300        8.565262    -16.60    <.0001
+                  odometer                         1  -0.000004736     0.000000508     -9.32    <.0001
+                  year                             1      0.075144        0.004272     17.59    <.0001
+                  condition fair                   1     -0.004534        0.124912     -0.04    0.9712
+                  condition good                   1      0.032074        0.104950      0.31    0.7612
+                  condition like new               1     -0.207661        0.097860     -2.12    0.0389
+                  condition salvage                1     -0.060201        0.130953     -0.46    0.6478
+                  condition unspecified            1      0.098720        0.117971      0.84    0.4068
+                  condition excellent              0             0               .         .         .
+                  cylinders 6 cylinders            1      0.139130        0.104980      1.33    0.1912
+                  cylinders 8 cylinders            1     -0.012493        0.110904     -0.11    0.9108
+                  cylinders unspecified            1      0.220557        0.106560      2.07    0.0438
+                  cylinders 4 cylinders            0             0               .         .         .
+                  drive fwd                        1     -0.030065        0.095062     -0.32    0.7531
+                  drive rwd                        1     -0.024732        0.103226     -0.24    0.8116
+                  drive unspecif                   1     -0.147678        0.091665     -1.61    0.1136
+                  drive 4wd                        0             0               .         .         .
+                  fuel gas                         1     -0.188992        0.105486     -1.79    0.0794
+                  fuel hybrid                      1     -0.084112        0.104908     -0.80    0.4266
+                  fuel unspecified                 1     -0.127180        0.103734     -1.23    0.2260
+                  fuel diesel                      0             0               .         .         .
+                  manufacturer chevrolet           1     -0.003869        0.109478     -0.04    0.9720
+                  manufacturer ford                1      0.211530        0.114195      1.85    0.0700
+                  manufacturer honda               1      0.015986        0.111819      0.14    0.8869
+                  manufacturer toyota              1     -0.036857        0.119867     -0.31    0.7598
+                  manufacturer bmw                 0             0               .         .         .
+                  paint_color blue                 1      0.068350        0.122779      0.56    0.5803
+                  paint_color red                  1      0.099761        0.127452      0.78    0.4376
+                  paint_color silver               1     -0.030931        0.134257     -0.23    0.8187
+                  paint_color unspecified          1     -0.140055        0.149000     -0.94    0.3518
+                  paint_color white                1     -0.048956        0.104530     -0.47    0.6416
+                  paint_color black                0             0               .         .         .
+                  state fl                         1      0.090073        0.095683      0.94    0.3511
+                  state ny                         1     -0.036754        0.107439     -0.34    0.7337
+                  state tx                         1      0.161226        0.123290      1.31    0.1971
+                  state ca                         0             0               .         .         .
+                  title_status rebuilt             1      0.073282        0.092022      0.80    0.4297
+                  title_status salvage             1      0.074756        0.100860      0.74    0.4621
+                  title_status unspecified         1      0.213539        0.103177      2.07    0.0438
+                  title_status clean               0             0               .         .         .
+                  transmission manual              1      0.256777        0.092427      2.78    0.0077
+                  transmission other               1      0.205715        0.092139      2.23    0.0302
+                  transmission unspecified         1      0.138234        0.099598      1.39    0.1714
+                  transmission automatic           0             0               .         .         .
+                  type coupe                       1     -0.136491        0.109094     -1.25    0.2168
+                  type pickup                      1      0.012476        0.100292      0.12    0.9015
+                  type sedan                       1      0.086426        0.117227      0.74    0.4645
+                  type truck                       1      0.015754        0.116183      0.14    0.8927
+                  type SUV                         0             0               .         .         .
+
+
+Output Design Matrix Dataset: WORK.GLM_MODEL1
+
+
+                                  Model 3: PROC GLMSELECT Model 2 - Stepwise Selection                                 2
+                                                                                05:47 Wednesday, December 30, 2026
+
+                                                The GLMSELECT Procedure
+
+
+                                                   Model Information              
+
+                                      Data Set                   WORK.VEHICLES4   
+                                      Dependent Variable         log_price        
+                                      Selection Method           Stepwise         
+                                      Select Criterion           Adjusted R-Square
+                                      Stop Criterion             Adjusted R-Square
+                                      Effect Hierarchy Enforced  None             
+
+                                         Number of Observations Read        88
+                                         Number of Observations Used        88
+
+                                                Class Level Information                         
+
+                        Class           Levels  Values                                          
+                        ------------  --------  ------------------------------------------------
+                        condition            6  fair good like new salvage unspecified excellent
+                        cylinders            4  6 cylinders 8 cylinders unspecified 4 cylinders 
+                        drive                4  fwd rwd unspecif 4wd                            
+                        fuel                 4  gas hybrid unspecified diesel                   
+                        manufacturer         5  chevrolet ford honda toyota bmw                 
+                        paint_color          6  blue red silver unspecified white black         
+                        state                4  fl ny tx ca                                     
+                        title_status         4  rebuilt salvage unspecified clean               
+                        transmission         4  manual other unspecified automatic              
+                        type                 5  coupe pickup sedan truck SUV                    
+
+                                                       Dimensions          
+
+                                             Number of Effects           13
+                                             Number of Parameters        49
+
+                                              Stepwise Selection Summary                                   
+
+                Step  Effect Entered  Effect Removed  Number Effects In  Number Parms In  Adjusted R-Square
+            --------  --------------  --------------  -----------------  ---------------  -----------------
+                   0  Intercept                                       1                1             0.0000
+                   1  year                                            2                2             0.6143
+                   2  odometer                                        3                3             0.8334
+                   3  type                                            4                7             0.8431
+                   4  condition                                       5               12             0.8492
+                   5  state                                           6               15             0.8569
+                   6  transmission                                    7               18             0.8649
+                   7  title_status                                    8               21             0.8685
+                   8  manufacturer                                    9               25             0.8713
+                   9  cylinders                                      10               28            0.8745*
+
+                                              * Optimal Value of Criterion
+
+                        Selection stopped at a local maximum of the Adjusted R-Square criterion.
+
+                                                      Stop Details                                       
+
+               Candidate For  Effect     Candidate Adjusted R-Square            Compare Adjusted R-Square
+               -------------  ---------  ---------------------------  --------  -------------------------
+               Entry          drive                           0.8740     <                         0.8745
+               Removal        cylinders                       0.8713     <                         0.8745
+
+                                                     Selected Model                                            
+
+         The selected model is the model at the last step (Step 9).                                            
+         Effects: Intercept odometer year condition type cylinders manufacturer state title_status transmission
+
+                                                  Analysis of Variance                           
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                  27        40.77210      1.51008     23.45    <.0001
+                       Error                  60         3.86368      0.06439                    
+                       Corrected Total        87        44.63578                                 
+
+                                               Root MSE           0.25376
+                                               Dependent Mean     8.19037
+                                               R-Square            0.9134
+                                               Adj R-Sq            0.8745
+                                               AIC             -129.06310
+                                               AICC             -99.06310
+                                               SBC             -149.69767
+
+                                                  Parameter Estimates                                 
+
+                  Parameter                       DF      Estimate  Standard Error   t Value  Pr > |t|
+                  ------------------------  --------  ------------  --------------  --------  --------
+                  Intercept                        1   -140.091757        7.961895    -17.60    <.0001
+                  odometer                         1  -0.000004620     0.000000444    -10.40    <.0001
+                  year                             1      0.074050        0.003952     18.74    <.0001
+                  condition fair                   1     -0.036639        0.113815     -0.32    0.7486
+                  condition good                   1      0.074733        0.092989      0.80    0.4248
+                  condition like new               1     -0.213272        0.093240     -2.29    0.0257
+                  condition salvage                1     -0.043600        0.117801     -0.37    0.7126
+                  condition unspecified            1      0.124274        0.108349      1.15    0.2559
+                  condition excellent              0             0               .         .         .
+                  type coupe                       1     -0.181390        0.096196     -1.89    0.0642
+                  type pickup                      1     -0.003293        0.090893     -0.04    0.9712
+                  type sedan                       1      0.077027        0.098539      0.78    0.4375
+                  type truck                       1      0.024528        0.095342      0.26    0.7979
+                  type SUV                         0             0               .         .         .
+                  cylinders 6 cylinders            1      0.070395        0.095237      0.74    0.4627
+                  cylinders 8 cylinders            1     -0.001502        0.102238     -0.01    0.9883
+                  cylinders unspecified            1      0.174241        0.100272      1.74    0.0874
+                  cylinders 4 cylinders            0             0               .         .         .
+                  manufacturer chevrolet           1      0.005653        0.099713      0.06    0.9550
+                  manufacturer ford                1      0.205556        0.103010      2.00    0.0505
+                  manufacturer honda               1      0.067089        0.103803      0.65    0.5205
+                  manufacturer toyota              1     -0.002004        0.107535     -0.02    0.9852
+                  manufacturer bmw                 0             0               .         .         .
+                  state fl                         1      0.064058        0.083791      0.76    0.4476
+                  state ny                         1     -0.103958        0.089461     -1.16    0.2498
+                  state tx                         1      0.187516        0.101102      1.85    0.0686
+                  state ca                         0             0               .         .         .
+                  title_status rebuilt             1      0.064785        0.085126      0.76    0.4496
+                  title_status salvage             1      0.086086        0.090771      0.95    0.3467
+                  title_status unspecified         1      0.233184        0.091570      2.55    0.0135
+                  title_status clean               0             0               .         .         .
+                  transmission manual              1      0.230067        0.087659      2.62    0.0110
+                  transmission other               1      0.182941        0.085720      2.13    0.0369
+                  transmission unspecified         1      0.138737        0.091216      1.52    0.1335
+                  transmission automatic           0             0               .         .         .
+
+
+Output Design Matrix Dataset: WORK.GLM_MODEL2
+
+
+                                   Model 4: PROC GLMSELECT Model 3 - Lasso Regression                                  3
+                                                                                05:47 Wednesday, December 30, 2026
+
+                                                The GLMSELECT Procedure
+
+
+                                                   Model Information              
+
+                                      Data Set                   WORK.VEHICLES4   
+                                      Dependent Variable         log_price        
+                                      Selection Method           LASSO            
+                                      Stop Criterion             Adjusted R-Square
+                                      Choose Criterion           Adjusted R-Square
+                                      Effect Hierarchy Enforced  None             
+
+                                         Number of Observations Read        88
+                                         Number of Observations Used        88
+
+                                                Class Level Information                         
+
+                        Class           Levels  Values                                          
+                        ------------  --------  ------------------------------------------------
+                        condition            6  fair good like new salvage unspecified excellent
+                        cylinders            4  6 cylinders 8 cylinders unspecified 4 cylinders 
+                        drive                4  fwd rwd unspecif 4wd                            
+                        fuel                 4  gas hybrid unspecified diesel                   
+                        manufacturer         5  chevrolet ford honda toyota bmw                 
+                        paint_color          6  blue red silver unspecified white black         
+                        state                4  fl ny tx ca                                     
+                        title_status         4  rebuilt salvage unspecified clean               
+                        transmission         4  manual other unspecified automatic              
+                        type                 5  coupe pickup sedan truck SUV                    
+
+                                                       Dimensions               
+
+                                        Number of Effects                     14
+                                        Number of Effects after Splits        49
+                                        Number of Parameters                  49
+
+                                                LASSO Selection Summary                               
+
+                      Step  Effect Entered        Effect Removed  Number Effects In  Adjusted R-Square
+                  --------  --------------------  --------------  -----------------  -----------------
+                         0  Intercept                                             1             0.0000
+                         1  year                                                  2             0.3990
+                         2  odometer                                              3             0.8049
+                         3  CONDITION_LIKE NEW                                    4             0.8121
+                         4  transmission_automat                                  5             0.8170
+                         5  type_coupe                                            6            0.8268*
+
+                                              * Optimal Value of Criterion
+
+                        Selection stopped at a local maximum of the Adjusted R-Square criterion.
+
+                                                    Selected Model                                   
+
+                  The selected model is the model at the last step (Step 5).                         
+                  Effects: Intercept odometer year condition_like new type_coupe transmission_automat
+
+                                                  Analysis of Variance                      
+
+                            Source                 DF  Sum of Squares  Mean Square   F Value
+                            ---------------  --------  --------------  -----------  --------
+                            Model                   5        37.34820      7.46964     84.05
+                            Error                  82         7.28758      0.08887          
+                            Corrected Total        87        44.63578                       
+
+                                               Root MSE           0.29812
+                                               Dependent Mean     8.19037
+                                               R-Square            0.8367
+                                               Adj R-Sq            0.8268
+                                               AIC             -117.22250
+                                               AICC            -115.82250
+                                               SBC             -192.35848
+
+                                                  Parameter Estimates             
+
+                                      Parameter                   DF      Estimate
+                                      --------------------  --------  ------------
+                                      Intercept                    1   -122.444937
+                                      odometer                     1  -0.000003865
+                                      year                         1      0.065393
+                                      condition_like new           1     -0.065454
+                                      type_coupe                   1     -0.026087
+                                      transmission_automat         1     -0.031779
+
+                                                   Score Information              
+
+                                     Data Set                       WORK.VEHICLES4
+                                     Output Data Set                WORK.LASSO    
+                                     Number of Observations Read    88            
+                                     Number of Observations Scored  88            
+
+
+
+                                 Model 5: PROC GLMSELECT Model 4: 4th Degree Polynomial                                4
+                                                                                05:47 Wednesday, December 30, 2026
+
+                                                The GLMSELECT Procedure
+
+
+                                                   Model Information         
+
+                                           Data Set            WORK.VEHICLES4
+                                           Dependent Variable  log_price     
+                                           Selection Method    None          
+
+                                         Number of Observations Read        88
+                                         Number of Observations Used        88
+
+                                                Class Level Information                         
+
+                        Class           Levels  Values                                          
+                        ------------  --------  ------------------------------------------------
+                        condition            6  fair good like new salvage unspecified excellent
+                        cylinders            4  6 cylinders 8 cylinders unspecified 4 cylinders 
+                        drive                4  fwd rwd unspecif 4wd                            
+                        fuel                 4  gas hybrid unspecified diesel                   
+                        manufacturer         5  chevrolet ford honda toyota bmw                 
+                        paint_color          6  blue red silver unspecified white black         
+                        state                4  fl ny tx ca                                     
+                        title_status         4  rebuilt salvage unspecified clean               
+                        transmission         4  manual other unspecified automatic              
+                        type                 5  coupe pickup sedan truck SUV                    
+
+                                                  Constructed Effects       
+
+                                               Effect        Type  Variables
+                                           ----------  ----------  ---------
+                                           p_odometer  polynomial   odometer
+
+                                                       Dimensions          
+
+                                             Number of Effects           16
+                                             Number of Parameters        52
+
+                                                  Analysis of Variance                           
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                  41        41.63744      1.01555     15.58    <.0001
+                       Error                  46         2.99835      0.06518                    
+                       Corrected Total        87        44.63578                                 
+
+                                               Root MSE           0.25531
+                                               Dependent Mean     8.19037
+                                               R-Square            0.9328
+                                               Adj R-Sq            0.8730
+                                               AIC             -123.37626
+                                               AICC             -37.37626
+                                               SBC             -109.32811
+
+                                                  Parameter Estimates                                 
+
+                  Parameter                       DF      Estimate  Standard Error   t Value  Pr > |t|
+                  ------------------------  --------  ------------  --------------  --------  --------
+                  Intercept                        1   -138.940190        8.770384    -15.84    <.0001
+                  odometer                         1  -0.000024877     0.000012487     -1.99    0.0523
+                  odometer^2                       1  2.828449E-10    1.987108E-10      1.42    0.1614
+                  odometer^3                       1  -1.53684E-15    1.179313E-15     -1.30    0.1990
+                  odometer^4                       1  2.871975E-21     2.32879E-21      1.23    0.2237
+                  year                             1      0.073756        0.004359     16.92    <.0001
+                  condition fair                   1     -0.000521        0.127193     -0.00    0.9968
+                  condition good                   1      0.072074        0.107054      0.67    0.5042
+                  condition like new               1     -0.190482        0.097802     -1.95    0.0576
+                  condition salvage                1     -0.046039        0.130760     -0.35    0.7264
+                  condition unspecified            1      0.172630        0.123128      1.40    0.1676
+                  condition excellent              0             0               .         .         .
+                  type coupe                       1     -0.176031        0.113926     -1.55    0.1292
+                  type pickup                      1     -0.028181        0.105374     -0.27    0.7903
+                  type sedan                       1      0.092788        0.120280      0.77    0.4444
+                  type truck                       1     -0.016602        0.119886     -0.14    0.8905
+                  type SUV                         0             0               .         .         .
+                  cylinders 6 cylinders            1      0.106316        0.105669      1.01    0.3196
+                  cylinders 8 cylinders            1     -0.040886        0.113513     -0.36    0.7204
+                  cylinders unspecified            1      0.225660        0.107976      2.09    0.0422
+                  cylinders 4 cylinders            0             0               .         .         .
+                  drive fwd                        1     -0.002957        0.096321     -0.03    0.9756
+                  drive rwd                        1     -0.015162        0.103451     -0.15    0.8841
+                  drive unspecif                   1     -0.113310        0.094346     -1.20    0.2359
+                  drive 4wd                        0             0               .         .         .
+                  fuel gas                         1     -0.139864        0.109419     -1.28    0.2076
+                  fuel hybrid                      1     -0.098476        0.104688     -0.94    0.3518
+                  fuel unspecified                 1     -0.132433        0.105818     -1.25    0.2171
+                  fuel diesel                      0             0               .         .         .
+                  manufacturer chevrolet           1     -0.039842        0.110576     -0.36    0.7203
+                  manufacturer ford                1      0.160218        0.118418      1.35    0.1827
+                  manufacturer honda               1      0.019054        0.111413      0.17    0.8650
+                  manufacturer toyota              1     -0.086025        0.125712     -0.68    0.4972
+                  manufacturer bmw                 0             0               .         .         .
+                  paint_color blue                 1      0.064944        0.122383      0.53    0.5982
+                  paint_color red                  1      0.100448        0.128501      0.78    0.4384
+                  paint_color silver               1     -0.037137        0.133262     -0.28    0.7817
+                  paint_color unspecified          1     -0.089344        0.150264     -0.59    0.5550
+                  paint_color white                1     -0.041549        0.104523     -0.40    0.6928
+                  paint_color black                0             0               .         .         .
+                  state fl                         1      0.099572        0.095101      1.05    0.3006
+                  state ny                         1     -0.053621        0.107487     -0.50    0.6203
+                  state tx                         1      0.167637        0.123263      1.36    0.1805
+                  state ca                         0             0               .         .         .
+                  title_status rebuilt             1      0.056456        0.095336      0.59    0.5566
+                  title_status salvage             1      0.051586        0.105207      0.49    0.6262
+                  title_status unspecified         1      0.201321        0.105853      1.90    0.0635
+                  title_status clean               0             0               .         .         .
+                  transmission manual              1      0.246790        0.091909      2.69    0.0100
+                  transmission other               1      0.157918        0.094994      1.66    0.1032
+                  transmission unspecified         1      0.127740        0.100023      1.28    0.2080
+                  transmission automatic           0             0               .         .         .
+
+
+Output Design Matrix Dataset: WORK.POLYNOMIAL
+

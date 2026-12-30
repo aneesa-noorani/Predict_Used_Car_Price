@@ -1,0 +1,251 @@
+                                          Correlation: Odometer vs. Log_Price   05:47 Wednesday, December 30, 2026     1
+
+                                                   The CORR Procedure
+
+                                           2  Variables:  log_price odometer
+
+
+                                                   Simple Statistics
+
+                  Variable          N          Mean      Std Dev         Sum     Minimum       Maximum
+
+                  log_price        88       8.19037      0.71628   720.75254     6.80239       9.89010
+                  odometer         88  122291.03409  70665.03019    10761611  8072.00000  245575.00000
+
+
+                                        Pearson Correlation Coefficients, N = 88
+                                              Prob > |r| under H0: Rho=0
+
+                                                       log_price      odometer
+
+                                         log_price       1.00000      -0.45696
+                                                                        <.0001
+
+                                         odometer       -0.45696       1.00000
+                                                          <.0001
+
+                                                  ANOVA by paint_color          05:47 Wednesday, December 30, 2026     2
+
+                                                   The GLM Procedure
+                                                Class Level Information                    
+
+                             Class          Levels  Values                                 
+                             -----------  --------  ---------------------------------------
+                             paint_color         6  black blue red silver unspecified white
+
+                                         Number of Observations Read        88
+                                         Number of Observations Used        88
+
+
+                                                  ANOVA by paint_color          05:47 Wednesday, December 30, 2026     3
+
+                                                   The GLM Procedure
+                                             Dependent Variable: log_price                     
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   5   3.14183728   0.62836746      1.24    0.2973
+                        Error                  82  41.49394488   0.50602372                    
+                        Corrected Total        87  44.63578216                                 
+
+                                     R-Square  Coeff Var  Root MSE  log_price Mean
+                                     --------  ---------  --------  --------------
+                                     0.070388   8.685242  0.711353        8.190370
+
+                           Source             DF   Type I SS  Mean Square   F Value    Pr > F
+                           -----------  --------  ----------  -----------  --------  --------
+                           paint_color         5  3.14183728   0.62836746      1.24    0.2973
+
+                          Source             DF  Type III SS  Mean Square   F Value    Pr > F
+                          -----------  --------  -----------  -----------  --------  --------
+                          paint_color         5   3.14183728   0.62836746      1.24    0.2973
+
+
+                                                  ANOVA by paint_color          05:47 Wednesday, December 30, 2026     4
+
+                                                   The GLM Procedure
+                                                             
+                                  Levene's Test for Homogeneity of log_price Variance     
+                                     ANOVA of Squared Deviations from Group Means         
+
+                                                      Sum of      Mean                    
+                             Source             DF   Squares    Square   F Value    Pr > F
+                             -----------  --------  --------  --------  --------  --------
+                             paint_color         5    0.8832    0.1766      0.50    0.7771
+                             Error              82   29.1052    0.3549                    
+
+                                              Welch's ANOVA for log_price       
+
+                                       Source             DF   F Value    Pr > F
+                                       -----------  --------  --------  --------
+                                       paint_color    5.0000      1.12    0.3697
+                                       Error         34.5546                    
+
+
+                                                  ANOVA by paint_color          05:47 Wednesday, December 30, 2026     5
+
+                                                   The GLM Procedure
+
+                            Level of                          ----------log_price----------
+                            paint_color                 N             Mean          Std Dev
+                            ------------     ------------     ------------     ------------
+                            black                      18       7.93953446       0.72753785
+                            blue                       12       8.31460950       0.70213693
+                            red                        12       8.03460361       0.62048451
+                            silver                     10       8.10161538       0.86460802
+                            unspecified                16       8.21582552       0.61168222
+                            white                      20       8.45905009       0.74330102
+
+
+                                                 ANOVA by title_status          05:47 Wednesday, December 30, 2026     6
+
+                                                   The GLM Procedure
+                                                Class Level Information                 
+
+                               Class           Levels  Values                           
+                               ------------  --------  ---------------------------------
+                               title_status         4  clean rebuilt salvage unspecified
+
+                                         Number of Observations Read        88
+                                         Number of Observations Used        88
+
+
+                                                 ANOVA by title_status          05:47 Wednesday, December 30, 2026     7
+
+                                                   The GLM Procedure
+                                             Dependent Variable: log_price                     
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   3   1.24000796   0.41333599      0.80    0.4973
+                        Error                  84  43.39577420   0.51661636                    
+                        Corrected Total        87  44.63578216                                 
+
+                                     R-Square  Coeff Var  Root MSE  log_price Mean
+                                     --------  ---------  --------  --------------
+                                     0.027781   8.775676  0.718760        8.190370
+
+                          Source              DF   Type I SS  Mean Square   F Value    Pr > F
+                          ------------  --------  ----------  -----------  --------  --------
+                          title_status         3  1.24000796   0.41333599      0.80    0.4973
+
+                          Source              DF  Type III SS  Mean Square   F Value    Pr > F
+                          ------------  --------  -----------  -----------  --------  --------
+                          title_status         3   1.24000796   0.41333599      0.80    0.4973
+
+
+                                                 ANOVA by title_status          05:47 Wednesday, December 30, 2026     8
+
+                                                   The GLM Procedure
+                                                              
+                                  Levene's Test for Homogeneity of log_price Variance      
+                                      ANOVA of Squared Deviations from Group Means         
+
+                                                       Sum of      Mean                    
+                             Source              DF   Squares    Square   F Value    Pr > F
+                             ------------  --------  --------  --------  --------  --------
+                             title_status         3    1.5896    0.5299      1.43    0.2398
+                             Error               84   31.1244    0.3705                    
+
+                                              Welch's ANOVA for log_price        
+
+                                       Source              DF   F Value    Pr > F
+                                       ------------  --------  --------  --------
+                                       title_status    3.0000      0.82    0.4892
+                                       Error          43.9008                    
+
+
+                                                 ANOVA by title_status          05:47 Wednesday, December 30, 2026     9
+
+                                                   The GLM Procedure
+
+                            Level of                          ----------log_price----------
+                            title_status                N             Mean          Std Dev
+                            ------------     ------------     ------------     ------------
+                            clean                      24       8.05375718       0.53816341
+                            rebuilt                    24       8.16336125       0.75670741
+                            salvage                    22       8.19933304       0.76849127
+                            unspecified                18       8.39757624       0.81031663
+
+
+                                                 ANOVA: type*condition          05:47 Wednesday, December 30, 2026    10
+
+                                                   The GLM Procedure
+                                                Class Level Information                       
+
+                         Class        Levels  Values                                          
+                         ---------  --------  ------------------------------------------------
+                         condition         6  excellent fair good like new salvage unspecified
+                         type              5  SUV coupe pickup sedan truck                    
+
+                                         Number of Observations Read        88
+                                         Number of Observations Used        88
+
+
+                                                 ANOVA: type*condition          05:47 Wednesday, December 30, 2026    11
+
+                                                   The GLM Procedure
+                                             Dependent Variable: log_price                     
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                  28  12.42441577   0.44372913      0.81    0.7218
+                        Error                  59  32.21136639   0.54595536                    
+                        Corrected Total        87  44.63578216                                 
+
+                                     R-Square  Coeff Var  Root MSE  log_price Mean
+                                     --------  ---------  --------  --------------
+                                     0.278351   9.021423  0.738888        8.190370
+
+                         Source                DF    Type I SS  Mean Square   F Value    Pr > F
+                         --------------  --------  -----------  -----------  --------  --------
+                         condition*type        28  12.42441577   0.44372913      0.81    0.7218
+
+                         Source                DF  Type III SS  Mean Square   F Value    Pr > F
+                         --------------  --------  -----------  -----------  --------  --------
+                         condition*type        28  12.42441577   0.44372913      0.81    0.7218
+
+
+                                                ANOVA: type & condition         05:47 Wednesday, December 30, 2026    12
+
+                                                   The GLM Procedure
+                                                Class Level Information                       
+
+                         Class        Levels  Values                                          
+                         ---------  --------  ------------------------------------------------
+                         condition         6  excellent fair good like new salvage unspecified
+                         type              5  SUV coupe pickup sedan truck                    
+
+                                         Number of Observations Read        88
+                                         Number of Observations Used        88
+
+
+                                                ANOVA: type & condition         05:47 Wednesday, December 30, 2026    13
+
+                                                   The GLM Procedure
+                                             Dependent Variable: log_price                     
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   9   5.73772639   0.63752515      1.28    0.2621
+                        Error                  78  38.89805577   0.49869302                    
+                        Corrected Total        87  44.63578216                                 
+
+                                     R-Square  Coeff Var  Root MSE  log_price Mean
+                                     --------  ---------  --------  --------------
+                                     0.128545   8.622102  0.706182        8.190370
+
+                            Source           DF   Type I SS  Mean Square   F Value    Pr > F
+                            ---------  --------  ----------  -----------  --------  --------
+                            condition         5  4.19920380   0.83984076      1.68    0.1483
+                            type              4  1.53852258   0.38463065      0.77    0.5472
+
+                           Source           DF  Type III SS  Mean Square   F Value    Pr > F
+                           ---------  --------  -----------  -----------  --------  --------
+                           condition         5   3.19535175   0.63907035      1.28    0.2804
+                           type              4   1.53852258   0.38463065      0.77    0.5472
+

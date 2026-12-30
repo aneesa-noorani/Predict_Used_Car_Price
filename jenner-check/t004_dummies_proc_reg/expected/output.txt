@@ -1,0 +1,51 @@
+                                               Model 1: Initial PROC REG        05:47 Wednesday, December 30, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: log_price                                              
+
+                                         Number of Observations Read        88
+                                         Number of Observations Used        88
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                  10  38.11704   3.81170     45.02    <.0001
+                           Error                  77   6.51874   0.08466                    
+                           Corrected Total        87  44.63578                              
+
+                               Root MSE             0.29096    R-Square            0.8540
+                               Dependent Mean       8.19037    Adj R-Sq            0.8350
+                               Coeff Var            3.55249
+
+                                                                                                                                                                                       
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                           
+cyl_3 = 0                                                                                                                                                                              
+cyl_5 = 0                                                                                                                                                                              
+cyl_10 = 0                                                                                                                                                                             
+cyl_unspec = Intercept - cyl_4 - cyl_6 - cyl_8                                                                                                                                         
+
+                                                  Parameter Estimates                            
+
+                                                       Parameter     Standard                    
+                      Variable                   DF     Estimate        Error   t Value  Pr > |t|
+                      -------------------  --------  -----------  -----------  --------  --------
+                      Intercept                   B   -135.24897      8.42044    -16.06    <.0001
+                      odometer                    1  -0.00000455  4.576962E-7     -9.94    <.0001
+                      year                        1      0.07182      0.00420     17.09    <.0001
+                      condition_excellent         1      0.05708      0.11883      0.48    0.6323
+                      condition_fair              1     -0.00692      0.12857     -0.05    0.9572
+                      condition_good              1      0.01905      0.11843      0.16    0.8726
+                      condition_likenew           1     -0.15793      0.12646     -1.25    0.2155
+                      condition_unspec            1      0.12098      0.13700      0.88    0.3799
+                      cyl_3                       0            0            .         .         .
+                      cyl_4                       B      0.01697      0.09885      0.17    0.8642
+                      cyl_5                       0            0            .         .         .
+                      cyl_6                       B     -0.03132      0.08996     -0.35    0.7287
+                      cyl_8                       B     -0.09731      0.09089     -1.07    0.2877
+                      cyl_10                      0            0            .         .         .
+                      cyl_unspec                  0            0            .         .         .
+
